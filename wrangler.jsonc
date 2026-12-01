@@ -7,7 +7,7 @@
   "observability": { "enabled": true },
   "assets": { "directory": ".", "binding": "ASSETS" },
   "vars": {
-    "ALLOWED_ORIGIN": "https://quiz-zuy-silva-emagrecer.ai.studio",
+    "ALLOWED_ORIGIN": "*",
     "EO_LIST_ID": "749c1e6c-e68a-11f1-bc9e-21200a5a1eff"
   },
   "keep_vars": true
