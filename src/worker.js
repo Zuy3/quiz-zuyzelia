@@ -55,7 +55,9 @@ async function lead(req, env, cors) {
   const nome = String(b.nome || "").trim().slice(0, 60);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "email" }, 400, cors);
 
-  const consent = b.consentimento === true;
+  // Aceita true, "true", "on", "sim", "yes", 1 (o quiz pode enviar como texto)
+  const c = b.consentimento ?? b.consent ?? b.optin;
+  const consent = c === true || c === 1 || ["true", "on", "sim", "yes", "1"].includes(String(c).trim().toLowerCase());
   const hoje = new Date().toISOString().slice(0, 10);
 
   // Só nome, e-mail, consentimento, origem e data. Nenhuma resposta de saúde.
