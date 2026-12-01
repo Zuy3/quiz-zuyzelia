@@ -1,14 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "quiz-zuyzelia",
+  "name": "zuyzelia-api",
+  "main": "src/worker.js",
   "compatibility_date": "2026-05-23",
-  "observability": {
-    "enabled": true
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "vars": {
+    "ALLOWED_ORIGIN": "https://quiz-zuy-silva-emagrecer.ai.studio",
+    "EO_LIST_ID": "749c1e6c-e68a-11f1-bc9e-21200a5a1eff"
   },
-  "assets": {
-    "directory": "."
-  },
-  "compatibility_flags": [
-    "nodejs_compat"
-  ]
+  "keep_vars": true
 }

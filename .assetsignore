@@ -1,0 +1,9 @@
+# Ficheiros que NÃO são publicados como site
+src
+wrangler.jsonc
+.assetsignore
+.gitignore
+README.md
+node_modules
+.wrangler
+.dev.vars
