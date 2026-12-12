@@ -52,7 +52,9 @@ export default {
 async function lead(req, env, cors) {
   const b = await req.json().catch(() => ({}));
   const email = String(b.email || "").trim().toLowerCase();
-  const nome = String(b.nome || "").trim().slice(0, 60);
+  // Só o primeiro nome, com inicial maiúscula ("josé bicho" -> "José")
+  const primeiro = String(b.nome || "").trim().split(/\s+/)[0] || "";
+  const nome = primeiro ? (primeiro.charAt(0).toLocaleUpperCase("pt-BR") + primeiro.slice(1).toLocaleLowerCase("pt-BR")).slice(0, 40) : "";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "email" }, 400, cors);
 
   // Aceita true, "true", "on", "sim", "yes", 1 (o quiz pode enviar como texto)
