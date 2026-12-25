@@ -60,6 +60,11 @@ async function lead(req, env, cors) {
   // Aceita true, "true", "on", "sim", "yes", 1 (o quiz pode enviar como texto)
   const c = b.consentimento ?? b.consent ?? b.optin;
   const consent = c === true || c === 1 || ["true", "on", "sim", "yes", "1"].includes(String(c).trim().toLowerCase());
+
+  // LGPD: sem consentimento não se grava nada no EmailOctopus.
+  // Responde 200 para o quiz avançar para a oferta.
+  if (!consent) return json({ ok: true, skip: "sem_consentimento" }, 200, cors);
+
   const hoje = new Date().toISOString().slice(0, 10);
 
   // Só nome, e-mail, consentimento, origem e data. Nenhuma resposta de saúde.
@@ -67,11 +72,11 @@ async function lead(req, env, cors) {
     email_address: email,
     fields: {
       FirstName: nome || null,
-      Consentimento: consent ? "sim" : "nao",
+      Consentimento: "sim",
       Origem: String(b.utm_source || "direto").slice(0, 40),
       DataQuiz: hoje,
     },
-    tags: { "quiz-barriga": true, optin: consent },
+    tags: { "quiz-barriga": true, optin: true },
     status: "subscribed",
   };
 
